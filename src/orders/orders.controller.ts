@@ -16,13 +16,14 @@ export class OrdersController {
     return this.ordersService.findAll();
   }
 
-  @Get(':id')
-  findOne(@Param('id') id: string): Promise<Order> {
-    return this.ordersService.findOne(+id);
-  }
-
+  // IMPORTANT: declare static segment route before the dynamic ':id' route
   @Get('customer/:customerId')
   findAllForCustomer(@Param('customerId') customerId: string): Promise<Order[]> {
     return this.ordersService.findAllForCustomer(+customerId);
+  }
+
+  @Get(':id')
+  findOne(@Param('id') id: string): Promise<Order> {
+    return this.ordersService.findOne(+id);
   }
 }

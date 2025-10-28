@@ -20,7 +20,7 @@ export class Order {
   @Column({ type: 'float', default: 0 })
   tax: number;
 
-  @Column()
+  @Column({ type: 'float', default: 0 })
   total: number;
 
   @Column({ type: 'varchar', nullable: true })
