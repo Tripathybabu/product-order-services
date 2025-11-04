@@ -4,6 +4,7 @@ import { Repository } from 'typeorm';
 import { ClientProxy } from '@nestjs/microservices';
 import { Order } from './order.entity';
 import { ProductsService } from '../products/products.service';
+import { CreateOrderDto } from './dto/create-order.dto';
 
 @Injectable()
 export class OrdersService {
@@ -14,7 +15,7 @@ export class OrdersService {
     @Inject('ORDER_SERVICE') private client: ClientProxy,
   ) {}
 
-  async create(payload: any): Promise<Order> {
+  async create(payload: CreateOrderDto): Promise<Order> {
     // productIds may contain repeats to indicate quantity
     const productIds: number[] = Array.isArray(payload.productIds) ? payload.productIds.map(Number) : [];
     const customerId: number = Number(payload.customerId);
